@@ -26,7 +26,10 @@ header .wrap{position:relative;z-index:1}
 header .awk{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.6);background:rgba(23,10,46,.55);color:#fff;font-size:14px;font-weight:600}
 header .awk[aria-pressed=true]{background:var(--acc2);color:var(--on2);border-color:var(--acc2);box-shadow:0 0 12px rgba(31,230,214,.6)}
 header span,#status{text-shadow:1px 1px 0 #170a2e,0 0 6px #170a2e}
-header h1{font-family:Bungee,"Barlow Condensed",sans-serif;font-weight:400;font-size:38px;letter-spacing:.5px;text-shadow:3px 3px 0 #170a2e}
+.ttlrow{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.pen{flex:none;width:36px;height:36px;border-radius:18px;border:1px solid rgba(255,255,255,.6);background:rgba(23,10,46,.45);color:#fff;font-size:18px;line-height:1}
+header h1:focus{outline:2px dashed var(--acc2);outline-offset:4px;border-radius:6px}
+header h1{text-align:center;font-family:Bungee,"Barlow Condensed",sans-serif;font-weight:400;font-size:38px;letter-spacing:.5px;text-shadow:3px 3px 0 #170a2e}
 .hrow{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}
 .week{display:flex;align-items:baseline;gap:10px}
 .week .big{font-size:52px;text-shadow:3px 3px 0 #170a2e}
@@ -42,7 +45,7 @@ header h1{font-family:Bungee,"Barlow Condensed",sans-serif;font-weight:400;font-
 <path d="M216 112 C196 96 172 98 158 110 C178 104 196 106 214 116Z"/><path d="M216 112 C232 92 252 92 262 100 C246 98 232 104 218 116Z"/><path d="M216 112 C206 88 188 78 172 78 C190 86 204 98 212 116Z"/><path d="M216 112 C226 86 240 76 254 74 C240 84 228 98 220 116Z"/><path d="M216 112 C200 112 186 124 180 136 C192 124 204 118 216 116Z"/>
 <path d="M128 240 C130 206 134 182 140 160 L144 161 C139 182 136 206 137 240Z"/><path d="M142 160 C130 150 116 152 108 160 C120 156 132 158 141 164Z"/><path d="M142 160 C152 148 166 148 172 154 C162 152 152 156 144 164Z"/><path d="M142 160 C136 146 126 140 116 140 C128 146 136 154 140 164Z"/><path d="M142 160 C148 144 158 138 168 138 C158 144 150 152 144 164Z"/></g>
 <rect x="0" y="226" width="260" height="14" fill="#170a2e"/></svg><div class="wrap">
-<h1>Clive354 muscu</h1>
+<div class="ttlrow"><h1 id="ttl" contenteditable="true" spellcheck="false" role="textbox" aria-label="Titre de l'appli, touche pour le modifier">Clive354 muscu</h1><button id="ttlEdit" class="pen" aria-label="Modifier le titre">✎</button></div>
 <div class="hrow">
 <div><div class="week"><span class="big" id="wk">0/3</span><span>jours d'entraînement cette semaine</span></div><div class="dots" id="wkdots"><i></i><i></i><i></i></div></div>
 <div class="week"><span class="big" id="streak">0</span><span id="streakl">semaine d'affilée avec 3 jours d'entraînement</span></div>
@@ -424,7 +427,12 @@ const miss=cfg.kb==null||t==null;
 $('eqsum').textContent=miss?'à compléter pour calculer les charges':`kettlebell ${fmtKg(cfg.kb)} kg · haltère ${fmtKg(t)} kg · disque ${fmtKg(cfg.pl)} kg`;
 if(miss&&!renderEq.done)$('eqd').open=true;renderEq.done=true;
 }
-function render(){renderEq();renderHead();renderDay();renderStats()}
+const DEFT='Clive354 muscu';
+function renderTitle(){const t=$('ttl'),v=cfg.title||DEFT;if(document.activeElement!==t&&t.textContent!==v)t.textContent=v;document.title=v}
+$('ttl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ttl').blur()}});
+$('ttl').addEventListener('blur',()=>{const v=$('ttl').textContent.replace(/\s+/g,' ').trim().slice(0,30)||DEFT;$('ttl').textContent=v;if(v!==(cfg.title||DEFT)){cfg.title=v;saveCfg()}renderTitle()});
+$('ttlEdit').onclick=()=>{const t=$('ttl');t.focus();try{const r=document.createRange();r.selectNodeContents(t);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}catch(e){}};
+function render(){renderTitle();renderEq();renderHead();renderDay();renderStats()}
 
 function save(k){
 localSave();
