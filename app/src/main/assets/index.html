@@ -285,6 +285,7 @@ const EQ={goblet:'kb',row:'kb',swing:'kb',rdl:'kb',hipthrust:'kb',floor:'db',lun
 let cfg={kb:16,dbb:2,dbp:8,pl:10};
 const dbTot=()=>cfg.dbb==null&&cfg.dbp==null?null:Math.round(((cfg.dbb||0)+(cfg.dbp||0))*100)/100;
 const eqKg=id=>{const t=EQ[id];return t==='db'?dbTot():cfg[t]??null};
+function dropKg(d,id){if(!(d.sets[id]>0)&&!d.done.has(id)&&d.kg[id]!=null&&d.kg[id]===eqKg(id))delete d.kg[id]}
 function autoKg(d,id){if(d.kg[id]==null){const v=eqKg(id);if(v!=null)d.kg[id]=v}}
 const MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const DW=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
@@ -346,7 +347,7 @@ function lastKg(id,before){let best=null,bk='';for(const k in data){if(k<before&
 function stats(from,to){
 let sess=0,sets=0,tot=0;const per={},ld={};EX.forEach(e=>{per[e.id]=0;ld[e.id]={first:null,last:null,max:null}});
 Object.keys(data).sort().forEach(k=>{if(k<from||k>to)return;const d=data[k];
-EX.forEach(e=>{const v=d.kg[e.id];if(v!=null){const l=ld[e.id];if(l.first==null)l.first=v;l.last=v;l.max=Math.max(l.max??v,v)}});
+const P0=pr(d);EX.forEach(e=>{const v=d.kg[e.id];if(v!=null&&P0.has(e.id)){const l=ld[e.id];if(l.first==null)l.first=v;l.last=v;l.max=Math.max(l.max??v,v)}});
 sets+=Object.values(d.sets).reduce((a,b)=>a+(b||0),0);const P=pr(d);if(!P.size)return;sess++;tot+=P.size;P.forEach(id=>{if(id in per)per[id]++})});
 return{sess,sets,tot,per,ld};
 }
@@ -386,7 +387,7 @@ function save(k){
 localSave();
 
 }
-function setDone(e,on){const k=key(sel),d=got(k);if(on){d.done.add(e.id);d.sets[e.id]=Math.max(d.sets[e.id]||0,e.s);autoKg(d,e.id)}else{d.done.delete(e.id);d.sets[e.id]=0}save(k);render()}
+function setDone(e,on){const k=key(sel),d=got(k);if(on){d.done.add(e.id);d.sets[e.id]=Math.max(d.sets[e.id]||0,e.s);autoKg(d,e.id)}else{d.done.delete(e.id);d.sets[e.id]=0;dropKg(d,e.id)}save(k);render()}
 
 let actx=null;
 function audio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
@@ -423,7 +424,7 @@ const a=b.dataset.a;
 if(a==='set'&&e.hold){if(d.done.has(e.id))return;startTimer({sec:e.hold,work:true,html:`<b>${e.n}</b>Tiens la position`,next:()=>{const n=(d.sets[e.id]||0)+1;d.sets[e.id]=n;if(n>=e.s)d.done.add(e.id);save(k);render();startTimer({sec:e.r,html:`<b>Repos · ${e.n}</b>Série ${n}/${e.s} faite`,next:null})}});return}
 if(a==='set'){if(d.done.has(e.id))return;autoKg(d,e.id);const n=(d.sets[e.id]||0)+1;d.sets[e.id]=n;if(n>=e.s)d.done.add(e.id);save(k);render();
 startTimer({sec:e.r,html:n>=e.s?`<b>${e.n} terminé</b>Repos avant l'exercice suivant`:`<b>Repos · ${e.n}</b>Série ${n}/${e.s} faite`,next:null})}
-if(a==='undo'){const n=Math.max(0,(d.sets[e.id]||0)-1);d.sets[e.id]=n;if(n<e.s)d.done.delete(e.id);save(k);render()}
+if(a==='undo'){const n=Math.max(0,(d.sets[e.id]||0)-1);d.sets[e.id]=n;if(n<e.s)d.done.delete(e.id);dropKg(d,e.id);save(k);render()}
 if(a==='iv'){if(d.done.has(e.id))return;autoKg(d,e.id);swingRound(e,k,(d.sets[e.id]||0)+1)}
 });
 DAY.addEventListener('change',ev=>{
@@ -434,7 +435,7 @@ save(k);renderStats();
 });
 $('eqd').addEventListener('change',ev=>{const i=ev.target.closest('input');if(!i)return;const f=i.id.slice(2),v=parseFloat(String(i.value).replace(',','.'));cfg[f]=isNaN(v)||v<0?null:Math.round(v*100)/100;saveCfg();builtFor=null;render()});
 function saveCfg(){localSave();if(db&&uid)q=q.then(()=>db.doc('data/users/'+uid+'/cfg').set(Object.assign({},cfg,{t:Date.now()}))).catch(()=>{})}
-$('none').onclick=()=>{if(!loaded)return;const k=key(sel),d=got(k);d.done.clear();d.sets={};save(k);render()};
+$('none').onclick=()=>{if(!loaded)return;const k=key(sel),d=got(k);d.done.clear();d.sets={};EX.forEach(e=>dropKg(d,e.id));save(k);render()};
 const shift=n=>{sel=new Date(sel.getFullYear(),sel.getMonth(),sel.getDate()+n);ref=new Date(sel);render()};
 $('dprev').onclick=()=>shift(-1);$('dnext').onclick=()=>shift(1);
 $('dtoday').onclick=()=>{sel=today();ref=today();render()};
