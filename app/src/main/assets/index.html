@@ -262,7 +262,7 @@ const EX=[
 {id:'twist',g:'Abdos',m:'Abdos, obliques',n:'Russian twist',d:'3 × 20 · disque · repos 45 s',s:3,r:45},
 {id:'swing',g:'Cardio et tout le corps',m:'Fessiers, arrière des cuisses, cardio',n:'Swing',d:'10 tours : 30 s effort, 30 s repos',s:10,r:30,iv:true},
 {id:'thruster',g:'Cardio et tout le corps',m:'Cuisses, épaules, cardio',n:'Thruster',d:'3 × 12 · squat puis développé, 2 haltères · repos 75 s',s:3,r:75}];
-const INK='var(--ink)',FAR='var(--far)',EQC='var(--acc2)',MUS='#ff3048';
+const INK='var(--ink)',FAR='var(--far)',EQC='var(--acc2)',MUS='#ff3048',ARM='#c9b6ff',ARMF='#7a64b8',EDGE='var(--card)';
 const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return[dx/d,dy/d]};
 function ik(R,T,l1,l2,hint){const dx=T[0]-R[0],dy=T[1]-R[1],d=Math.hypot(dx,dy)||1,dd=Math.min(Math.max(d,Math.abs(l1-l2)+.01),l1+l2-.01),a=(l1*l1-l2*l2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,l1*l1-a*a)),ux=dx/d,uy=dy/d;let nx=-uy,ny=ux;if(nx*hint[0]+ny*hint[1]<0){nx=-nx;ny=-ny}return[R[0]+ux*a+nx*h,R[1]+uy*a+ny*h]}
@@ -286,7 +286,8 @@ swing:{eq:'kb',mu:['glute','ham','lowback'],ha:[0,1],A:{p:[64,104],n:[106,82],aN
 thruster:{eq:'dh2',mu:['quad','glute','shoulder','tri'],ha:[0,1],A:{p:[66,114],n:[78,70],aN:[88,145],tN:[100,147],aF:[80,145],tF:[92,147],wN:[90,62],wF:[88,64]},B:{...ST,wN:[90,20],wF:[80,20]}}};
 function joints(X,t){const A=X.A,B=X.B,J={};for(const k of['p','n','aN','tN','aF','tF','wN','wF'])J[k]=lerp(A[k],B[k],t);
 const hk=X.hk||[1,-1];J.s=lerp(J.n,J.p,5/Math.hypot(J.p[0]-J.n[0],J.p[1]-J.n[1]));const u=unit(J.p,J.n);J.h=[J.n[0]+u[0]*12,J.n[1]+u[1]*12];
-J.kN=ik(J.p,J.aN,25,23,hk);J.kF=ik(J.p,J.aF,25,23,X.hkF||hk);const ha=X.ha||[0,1];J.eN=ik(J.s,J.wN,21,19,ha);J.eF=ik(J.s,J.wF,21,19,X.farFix?[1,-1]:ha);return J}
+const fr=[-u[1],u[0]];J.sN=[J.s[0]+fr[0]*4,J.s[1]+fr[1]*4];J.sF=[J.s[0]-fr[0]*3,J.s[1]-fr[1]*3];
+J.kN=ik(J.p,J.aN,25,23,hk);J.kF=ik(J.p,J.aF,25,23,X.hkF||hk);const ha=X.ha||[0,1];J.eN=ik(J.sN,J.wN,21,19,ha);J.eF=ik(J.sF,J.wF,21,19,X.farFix?[1,-1]:ha);return J}
 const P=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
 const ln=(pts,w,c,o)=>`<path d="M${pts.map(P).join(' L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o?` opacity="${o}"`:''}/>`;
 const kbAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><path d="M${c[0]-6} ${c[1]-7}Q${c[0]} ${c[1]-23} ${c[0]+6} ${c[1]-7}" fill="none" stroke="${EQC}" stroke-width="4"/><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="${EQC}"/><rect x="${c[0]-6}" y="${c[1]+7}" width="12" height="4" rx="2" fill="${EQC}"/></g>`;
@@ -294,18 +295,18 @@ const dhAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><line x1="${c[0]-12}" y1="${c[1]}
 const dvAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><line x1="${c[0]}" y1="${c[1]-12}" x2="${c[0]}" y2="${c[1]+12}" stroke="${EQC}" stroke-width="3.5"/><rect x="${c[0]-9}" y="${c[1]-16}" width="18" height="7" rx="2" fill="${EQC}"/><rect x="${c[0]-9}" y="${c[1]+9}" width="18" height="7" rx="2" fill="${EQC}"/></g>`;
 const plAt=c=>`<circle cx="${c[0]}" cy="${c[1]}" r="14" fill="${EQC}" fill-opacity=".25" stroke="${EQC}" stroke-width="3.5"/><circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="${EQC}"/>`;
 function body(X,t){const J=joints(X,t),m=new Set(X.mu),mid=lerp(J.n,J.p,.5);let o=X.prop?STEQ[X.prop]:'';
-const legF=[J.p,J.kF,J.aF,J.tF],legN=[J.p,J.kN,J.aN,J.tN],armF=[J.s,J.eF,J.wF],armN=[J.s,J.eN,J.wN];
+const legF=[J.p,J.kF,J.aF,J.tF],legN=[J.p,J.kN,J.aN,J.tN],armF=[J.sF,J.eF,J.wF],armN=[J.sN,J.eN,J.wN],hand=(w,c)=>`<circle cx="${w[0].toFixed(1)}" cy="${w[1].toFixed(1)}" r="4.2" fill="${c}"/>`;
 o+=ln(legF,7,FAR);if(m.has('quad')||m.has('ham'))o+=ln([J.p,J.kF],3.5,MUS,.7);
-o+=ln(armF,6.5,FAR);if(m.has('tri')||m.has('bi'))o+=ln([J.s,J.eF],3.5,MUS,.7);
+o+=ln(armF,6.5,ARMF)+hand(J.wF,ARMF);if(m.has('tri')||m.has('bi'))o+=ln([J.sF,J.eF],3.2,MUS,.75);
 if(X.eq==='dh2')o+=dhAt(J.wF,.6);if(X.eq==='dv2')o+=dvAt(J.wF,.6);
 o+=ln([J.n,J.p],12,INK);
 if(m.has('back'))o+=ln([J.n,J.p],6.5,MUS);if(m.has('chest'))o+=ln([lerp(J.n,J.p,.12),mid],6.5,MUS);if(m.has('abs')||m.has('lowback'))o+=ln([mid,lerp(J.n,J.p,.9)],6.5,MUS);
 o+=`<circle cx="${J.h[0].toFixed(1)}" cy="${J.h[1].toFixed(1)}" r="9.5" fill="${INK}"/>`;
-o+=ln(legN,7.5,INK);if(m.has('quad')||m.has('ham'))o+=ln([J.p,J.kN],4,MUS);
+o+=ln(legN,12,EDGE)+ln(legN,7.5,INK);if(m.has('quad')||m.has('ham'))o+=ln([J.p,J.kN],4,MUS);
 if(m.has('glute'))o+=`<circle cx="${J.p[0].toFixed(1)}" cy="${J.p[1].toFixed(1)}" r="5.5" fill="${MUS}"/>`;
 if(X.eq==='kbp')o+=kbAt([J.p[0],J.p[1]-13]);
-o+=ln(armN,7,INK);if(m.has('tri')||m.has('bi'))o+=ln([J.s,J.eN],4,MUS);
-if(m.has('shoulder'))o+=`<circle cx="${J.s[0].toFixed(1)}" cy="${J.s[1].toFixed(1)}" r="5" fill="${MUS}"/>`;
+o+=ln(armN,11.5,EDGE)+ln(armN,7,ARM)+hand(J.wN,ARM);if(m.has('tri')||m.has('bi'))o+=ln([J.sN,J.eN],3.6,MUS);
+if(m.has('shoulder'))o+=`<circle cx="${J.sN[0].toFixed(1)}" cy="${J.sN[1].toFixed(1)}" r="5" fill="${MUS}"/>`;
 if(X.eq==='kb')o+=kbAt([J.wN[0]+1,J.wN[1]+10]);if(X.eq==='dh2')o+=dhAt(J.wN);if(X.eq==='dv2'||X.eq==='dv1')o+=dvAt(J.wN);if(X.eq==='pl')o+=plAt(J.wN);
 if(X.clock&&t>0)o+='<circle cx="140" cy="58" r="15" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="M140 48 V58 L148 63" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>';
 return o}
