@@ -75,10 +75,8 @@ header h1{text-align:center;font-family:Bungee,"Barlow Condensed",sans-serif;fon
 .fig .an{display:none}
 .figb.play .pA,.figb.play .pB,.figb.play .lab,.figb.play .chev{display:none}
 .figb.play .an{display:inline}
-.an .a1{animation:fa 2.6s ease-in-out infinite}.an .a2{animation:fb 2.6s ease-in-out infinite}
 @keyframes fa{0%,35%{opacity:1}50%,85%{opacity:0}100%{opacity:1}}
 @keyframes fb{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.an .a1{opacity:.2}}
 .mus{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin:0 0 8px}
 .mus b{color:var(--ink);font-weight:600}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -264,46 +262,67 @@ const EX=[
 {id:'twist',g:'Abdos',m:'Abdos, obliques',n:'Russian twist',d:'3 × 20 · disque · repos 45 s',s:3,r:45},
 {id:'swing',g:'Cardio et tout le corps',m:'Fessiers, arrière des cuisses, cardio',n:'Swing',d:'10 tours : 30 s effort, 30 s repos',s:10,r:30,iv:true},
 {id:'thruster',g:'Cardio et tout le corps',m:'Cuisses, épaules, cardio',n:'Thruster',d:'3 × 12 · squat puis développé, 2 haltères · repos 75 s',s:3,r:75}];
-const sk=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const L=d=>sk(d,7,'var(--ink)');
-const F=d=>sk(d,7,'var(--far)');
-const T=d=>sk(d,12,'var(--ink)');
-const H=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--ink)"/>`;
-const KB=(x,y)=>`<path d="M${x-6} ${y-7}Q${x} ${y-23} ${x+6} ${y-7}" fill="none" stroke="var(--acc2)" stroke-width="4"/><circle cx="${x}" cy="${y}" r="10" fill="var(--acc2)"/><rect x="${x-6}" y="${y+7}" width="12" height="4" rx="2" fill="var(--acc2)"/>`;
-const DH=(x,y)=>`<line x1="${x-12}" y1="${y}" x2="${x+12}" y2="${y}" stroke="var(--acc2)" stroke-width="3.5"/><rect x="${x-16}" y="${y-9}" width="7" height="18" rx="2" fill="var(--acc2)"/><rect x="${x+9}" y="${y-9}" width="7" height="18" rx="2" fill="var(--acc2)"/>`;
-const DV=(x,y)=>`<line x1="${x}" y1="${y-12}" x2="${x}" y2="${y+12}" stroke="var(--acc2)" stroke-width="3.5"/><rect x="${x-9}" y="${y-16}" width="18" height="7" rx="2" fill="var(--acc2)"/><rect x="${x-9}" y="${y+9}" width="18" height="7" rx="2" fill="var(--acc2)"/>`;
-const PL=(x,y)=>`<circle cx="${x}" cy="${y}" r="14" fill="var(--acc2)" fill-opacity=".25" stroke="var(--acc2)" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="var(--acc2)"/>`;
-const BE='<rect x="112" y="106" width="44" height="44" rx="5" fill="var(--cell)" stroke="var(--line)"/>';
-const ROWB=BE+F('M52 98 L44 148 L34 148')+F('M98 86 L114 106')+L('M52 98 L64 148 L74 148')+T('M52 98 L98 84')+H(110,78);
-const STAND=T('M84 50 V100')+H(84,38);
-const PRB=F('M84 106 L74 148 L64 148')+T('M84 62 V106')+L('M84 106 L94 148 L104 148')+H(84,50);
-const BB='<rect x="8" y="112" width="40" height="38" rx="5" fill="var(--cell)" stroke="var(--line)"/>';
-const SOFA='<rect x="6" y="108" width="40" height="42" rx="6" fill="var(--cell)" stroke="var(--line)"/>';
-const TWB=T('M72 140 L56 102')+L('M72 140 L102 122 L128 132')+H(50,89);
-const FIG={
-goblet:[F('M84 100 L76 148 L66 148')+STAND+L('M84 100 L92 148 L102 148')+L('M84 62 L98 70')+KB(104,74),F('M74 104 L96 114 L92 148 L100 148')+T('M86 68 L74 104')+L('M74 104 L106 108 L104 148 L114 148')+L('M84 76 L100 84')+KB(106,88)+H(88,55)],
-floor:[T('M44 140 L96 140')+L('M96 140 L116 118 L136 146')+L('M60 138 L76 138 L74 118')+DH(74,110)+H(31,138),T('M44 140 L96 140')+L('M96 140 L116 118 L136 146')+L('M60 138 V106')+DH(60,100)+H(31,138)],
-row:[ROWB+L('M90 88 L90 112')+KB(90,124),ROWB+L('M90 88 L72 72 L78 98')+KB(78,110)],
-lunge:[F('M84 100 L78 148 L68 148')+F('M84 58 L98 92')+DV(98,102)+STAND+L('M84 100 L90 148 L100 148')+L('M84 58 L70 92')+DV(70,102),F('M80 100 L64 136 L40 142')+F('M80 66 L90 100')+DV(90,110)+T('M80 58 V100')+L('M80 100 L104 120 L104 148 L114 148')+L('M80 66 L70 100')+DV(70,110)+H(80,45)],
-press:[F('M84 70 L104 78 L108 62')+DH(108,56)+PRB+L('M84 70 L64 78 L60 62')+DH(60,56),F('M84 70 L102 60 L104 34')+DH(104,28)+PRB+L('M84 70 L66 60 L64 34')+DH(64,28)],
-rdl:[STAND+L('M84 100 L80 148 L70 148')+L('M84 58 L88 100')+KB(88,112),T('M58 90 L102 104')+L('M58 90 L64 120 L60 148 L70 148')+L('M98 104 L96 126')+KB(96,136)+H(114,106)],
-pushup:[L('M24 146 L70 126')+T('M70 126 L120 104')+L('M120 104 L120 148')+H(132,98),L('M24 146 L70 138')+T('M70 138 L120 130')+L('M120 130 L104 120 L118 148')+H(133,126)],
-bulgare:[BB+F('M84 96 L60 124 L40 112')+T('M84 52 V96')+L('M84 96 L90 148 L100 148')+L('M84 60 L80 94')+DV(80,104)+H(84,40),BB+F('M84 116 L64 144 L40 112')+T('M82 72 V116')+L('M84 116 L108 120 L104 148 L114 148')+L('M82 80 L78 110')+DV(78,120)+H(82,60)],
-hipthrust:[SOFA+T('M46 106 L82 136')+L('M82 136 L112 114 L116 148 L126 148')+L('M54 112 L76 120')+KB(82,126)+H(34,100),SOFA+T('M46 106 L86 106')+L('M86 106 L114 108 L116 148 L126 148')+L('M56 108 L78 96')+KB(86,96)+H(34,100)],
-triceps:[F('M84 100 L78 148 L68 148')+STAND+L('M84 100 L90 148 L100 148')+L('M84 58 L92 28 L76 44')+DV(72,50),F('M84 100 L78 148 L68 148')+STAND+L('M84 100 L90 148 L100 148')+L('M84 58 L90 32 L88 16')+DV(88,22)],
-curl:[F('M84 100 L78 148 L68 148')+STAND+L('M84 100 L90 148 L100 148')+L('M84 58 L86 100')+DV(86,108),F('M84 100 L78 148 L68 148')+STAND+L('M84 100 L90 148 L100 148')+L('M84 58 L86 94 L106 72')+DV(108,66)],
-plank:[L('M20 146 L70 132')+T('M70 132 L118 122')+L('M118 122 L116 148 L136 148')+H(130,114),L('M20 146 L70 132')+T('M70 132 L118 122')+L('M118 122 L116 148 L136 148')+H(130,114)+'<circle cx="140" cy="58" r="15" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="M140 48 V58 L148 63" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>'],
-thruster:[F('M74 104 L96 114 L92 148 L100 148')+T('M86 68 L74 104')+L('M74 104 L106 108 L104 148 L114 148')+L('M84 74 L102 82 L104 68')+DV(106,62)+H(86,54),PRB+F('M84 70 L102 60 L104 34')+DH(104,28)+L('M84 70 L66 60 L64 34')+DH(64,28)],
-swing:[F('M58 92 L80 118 L80 148 L90 148')+T('M58 92 L96 78')+L('M58 92 L70 120 L64 148 L54 148')+L('M92 80 L74 116')+KB(72,128)+H(106,72),F('M72 100 L86 148 L96 148')+T('M72 60 V100')+L('M72 100 L60 148 L52 148')+L('M72 70 L112 76')+KB(122,86)+H(72,47)],
-twist:[TWB+L('M60 108 L42 122')+PL(34,128),TWB+L('M60 108 L86 114')+PL(96,114)]};
-const MV={pushup:['M150 98 V134'],bulgare:['M146 56 V112'],hipthrust:['M146 140 V96'],triceps:['M128 62 Q134 34 108 18'],curl:['M126 110 Q138 86 122 64'],plank:[''],thruster:['M148 116 V36'],goblet:['M140 58 V112'],floor:['M92 128 V82'],row:['M134 98 V62'],lunge:['M138 54 V116'],press:['M140 96 V36'],rdl:['M48 66 H16'],swing:['M84 136 Q142 132 134 102'],twist:['M64 62 Q96 44 128 62',1]};
-const fig=id=>{const m=MV[id],arrow=!m[0]?'':`<path d="${m[0]}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" marker-end="url(#m-${id})"${m[1]?` marker-start="url(#m-${id})"`:''}/>`;
-return `<svg class="fig" viewBox="0 14 352 166" aria-hidden="true"><defs><marker id="m-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
-<g class="pA"><line x1="12" y1="150" x2="156" y2="150" stroke="var(--line)" stroke-width="2"/>${FIG[id][0]}</g>
+const INK='var(--ink)',FAR='var(--far)',EQC='var(--acc2)',MUS='#ff3048';
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return[dx/d,dy/d]};
+function ik(R,T,l1,l2,hint){const dx=T[0]-R[0],dy=T[1]-R[1],d=Math.hypot(dx,dy)||1,dd=Math.min(Math.max(d,Math.abs(l1-l2)+.01),l1+l2-.01),a=(l1*l1-l2*l2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,l1*l1-a*a)),ux=dx/d,uy=dy/d;let nx=-uy,ny=ux;if(nx*hint[0]+ny*hint[1]<0){nx=-nx;ny=-ny}return[R[0]+ux*a+nx*h,R[1]+uy*a+ny*h]}
+const ST={p:[84,100],n:[84,52],aN:[88,145],tN:[100,147],aF:[80,145],tF:[92,147]};
+const STEQ={sofa:'<rect x="6" y="108" width="40" height="42" rx="6" fill="var(--cell)" stroke="var(--line)"/>',bench:'<rect x="112" y="106" width="44" height="44" rx="5" fill="var(--cell)" stroke="var(--line)"/>',box:'<rect x="8" y="112" width="40" height="38" rx="5" fill="var(--cell)" stroke="var(--line)"/>'};
+const POSE={
+goblet:{eq:'kb',mu:['quad','glute'],ha:[0,1],A:{...ST,wN:[100,70],wF:[98,72]},B:{p:[66,114],n:[78,70],aN:[88,145],tN:[100,147],aF:[80,145],tF:[92,147],wN:[96,84],wF:[94,86]}},
+lunge:{eq:'dv2',mu:['quad','glute'],hkF:[0,1],A:{...ST,wN:[88,98],wF:[80,98]},B:{p:[80,112],n:[80,64],aN:[106,145],tN:[118,147],aF:[44,138],tF:[36,148],wN:[84,108],wF:[76,108]}},
+bulgare:{eq:'dv2',prop:'box',mu:['quad','glute'],hkF:[0,1],A:{p:[84,98],n:[84,50],aN:[94,145],tN:[106,147],aF:[46,106],tF:[36,112],wN:[88,96],wF:[80,96]},B:{p:[82,118],n:[82,70],aN:[102,145],tN:[114,147],aF:[46,106],tF:[36,112],wN:[86,116],wF:[78,116]}},
+rdl:{eq:'kb',mu:['ham','glute','lowback'],A:{...ST,wN:[90,96],wF:[88,96]},B:{p:[60,98],n:[102,90],aN:[74,145],tN:[86,147],aF:[70,145],tF:[82,147],wN:[97,131],wF:[95,131]}},
+hipthrust:{eq:'kbp',prop:'sofa',mu:['glute','ham'],ha:[0,1],A:{p:[76,138],n:[44,110],aN:[110,145],tN:[122,147],aF:[104,145],tF:[116,147],wN:[70,124],wF:[68,126]},B:{p:[84,108],n:[44,108],aN:[110,145],tN:[122,147],aF:[104,145],tF:[116,147],wN:[80,96],wF:[78,98]}},
+floor:{eq:'dh2',mu:['chest','tri','shoulder'],ha:[0,1],hk:[0.2,-1],A:{p:[96,140],n:[46,140],aN:[128,146],tN:[139,148],aF:[122,146],tF:[133,148],wN:[72,118],wF:[70,120]},B:{p:[96,140],n:[46,140],aN:[128,146],tN:[139,148],aF:[122,146],tF:[133,148],wN:[53,100],wF:[51,100]}},
+pushup:{eq:'',mu:['chest','tri','abs'],ha:[-1,-0.6],A:{p:[70,124],n:[118,108],aN:[26,141],tN:[20,148],aF:[28,141],tF:[22,148],wN:[120,148],wF:[116,148]},B:{p:[70,134],n:[118,128],aN:[26,141],tN:[20,148],aF:[28,141],tF:[22,148],wN:[120,148],wF:[116,148]}},
+press:{eq:'dh2',mu:['shoulder','tri'],ha:[0,1],A:{...ST,wN:[96,52],wF:[74,54]},B:{...ST,wN:[90,20],wF:[80,20]}},
+triceps:{eq:'dv1',mu:['tri'],ha:[0.3,-1],A:{...ST,wN:[72,44],wF:[74,46]},B:{...ST,wN:[90,20],wF:[88,20]}},
+row:{eq:'kb',prop:'bench',mu:['back','bi'],ha:[-1,-1],A:{p:[52,98],n:[100,82],aN:[64,146],tN:[76,148],aF:[42,146],tF:[54,148],wN:[92,122],wF:[124,108]},B:{p:[52,98],n:[100,82],aN:[64,146],tN:[76,148],aF:[42,146],tF:[54,148],wN:[84,96],wF:[124,108]},farFix:1},
+curl:{eq:'dh2',mu:['bi'],ha:[-0.3,1],A:{...ST,wN:[88,98],wF:[82,98]},B:{...ST,wN:[100,66],wF:[96,66]}},
+plank:{eq:'',mu:['abs'],ha:[-1,1],clock:1,A:{p:[70,128],n:[116,116],aN:[24,141],tN:[18,148],aF:[26,141],tF:[20,148],wN:[130,148],wF:[126,148]},B:{p:[70,128],n:[116,116],aN:[24,141],tN:[18,148],aF:[26,141],tF:[20,148],wN:[130,148],wF:[126,148]}},
+twist:{eq:'pl',mu:['abs'],ha:[0,1],A:{p:[72,140],n:[56,98],aN:[116,132],tN:[126,130],aF:[110,134],tF:[120,132],wN:[44,124],wF:[46,126]},B:{p:[72,140],n:[56,98],aN:[116,132],tN:[126,130],aF:[110,134],tF:[120,132],wN:[92,112],wF:[90,114]}},
+swing:{eq:'kb',mu:['glute','ham','lowback'],ha:[0,1],A:{p:[64,104],n:[106,82],aN:[82,145],tN:[94,147],aF:[74,145],tF:[86,147],wN:[78,120],wF:[76,120]},B:{...ST,wN:[124,62],wF:[122,64]}},
+thruster:{eq:'dh2',mu:['quad','glute','shoulder','tri'],ha:[0,1],A:{p:[66,114],n:[78,70],aN:[88,145],tN:[100,147],aF:[80,145],tF:[92,147],wN:[90,62],wF:[88,64]},B:{...ST,wN:[90,20],wF:[80,20]}}};
+function joints(X,t){const A=X.A,B=X.B,J={};for(const k of['p','n','aN','tN','aF','tF','wN','wF'])J[k]=lerp(A[k],B[k],t);
+const hk=X.hk||[1,-1];J.s=lerp(J.n,J.p,5/Math.hypot(J.p[0]-J.n[0],J.p[1]-J.n[1]));const u=unit(J.p,J.n);J.h=[J.n[0]+u[0]*12,J.n[1]+u[1]*12];
+J.kN=ik(J.p,J.aN,25,23,hk);J.kF=ik(J.p,J.aF,25,23,X.hkF||hk);const ha=X.ha||[0,1];J.eN=ik(J.s,J.wN,21,19,ha);J.eF=ik(J.s,J.wF,21,19,X.farFix?[1,-1]:ha);return J}
+const P=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+const ln=(pts,w,c,o)=>`<path d="M${pts.map(P).join(' L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o?` opacity="${o}"`:''}/>`;
+const kbAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><path d="M${c[0]-6} ${c[1]-7}Q${c[0]} ${c[1]-23} ${c[0]+6} ${c[1]-7}" fill="none" stroke="${EQC}" stroke-width="4"/><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="${EQC}"/><rect x="${c[0]-6}" y="${c[1]+7}" width="12" height="4" rx="2" fill="${EQC}"/></g>`;
+const dhAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><line x1="${c[0]-12}" y1="${c[1]}" x2="${c[0]+12}" y2="${c[1]}" stroke="${EQC}" stroke-width="3.5"/><rect x="${c[0]-16}" y="${c[1]-9}" width="7" height="18" rx="2" fill="${EQC}"/><rect x="${c[0]+9}" y="${c[1]-9}" width="7" height="18" rx="2" fill="${EQC}"/></g>`;
+const dvAt=(c,o)=>`<g${o?` opacity="${o}"`:''}><line x1="${c[0]}" y1="${c[1]-12}" x2="${c[0]}" y2="${c[1]+12}" stroke="${EQC}" stroke-width="3.5"/><rect x="${c[0]-9}" y="${c[1]-16}" width="18" height="7" rx="2" fill="${EQC}"/><rect x="${c[0]-9}" y="${c[1]+9}" width="18" height="7" rx="2" fill="${EQC}"/></g>`;
+const plAt=c=>`<circle cx="${c[0]}" cy="${c[1]}" r="14" fill="${EQC}" fill-opacity=".25" stroke="${EQC}" stroke-width="3.5"/><circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="${EQC}"/>`;
+function body(X,t){const J=joints(X,t),m=new Set(X.mu),mid=lerp(J.n,J.p,.5);let o=X.prop?STEQ[X.prop]:'';
+const legF=[J.p,J.kF,J.aF,J.tF],legN=[J.p,J.kN,J.aN,J.tN],armF=[J.s,J.eF,J.wF],armN=[J.s,J.eN,J.wN];
+o+=ln(legF,7,FAR);if(m.has('quad')||m.has('ham'))o+=ln([J.p,J.kF],3.5,MUS,.7);
+o+=ln(armF,6.5,FAR);if(m.has('tri')||m.has('bi'))o+=ln([J.s,J.eF],3.5,MUS,.7);
+if(X.eq==='dh2')o+=dhAt(J.wF,.6);if(X.eq==='dv2')o+=dvAt(J.wF,.6);
+o+=ln([J.n,J.p],12,INK);
+if(m.has('back'))o+=ln([J.n,J.p],6.5,MUS);if(m.has('chest'))o+=ln([lerp(J.n,J.p,.12),mid],6.5,MUS);if(m.has('abs')||m.has('lowback'))o+=ln([mid,lerp(J.n,J.p,.9)],6.5,MUS);
+o+=`<circle cx="${J.h[0].toFixed(1)}" cy="${J.h[1].toFixed(1)}" r="9.5" fill="${INK}"/>`;
+o+=ln(legN,7.5,INK);if(m.has('quad')||m.has('ham'))o+=ln([J.p,J.kN],4,MUS);
+if(m.has('glute'))o+=`<circle cx="${J.p[0].toFixed(1)}" cy="${J.p[1].toFixed(1)}" r="5.5" fill="${MUS}"/>`;
+if(X.eq==='kbp')o+=kbAt([J.p[0],J.p[1]-13]);
+o+=ln(armN,7,INK);if(m.has('tri')||m.has('bi'))o+=ln([J.s,J.eN],4,MUS);
+if(m.has('shoulder'))o+=`<circle cx="${J.s[0].toFixed(1)}" cy="${J.s[1].toFixed(1)}" r="5" fill="${MUS}"/>`;
+if(X.eq==='kb')o+=kbAt([J.wN[0]+1,J.wN[1]+10]);if(X.eq==='dh2')o+=dhAt(J.wN);if(X.eq==='dv2'||X.eq==='dv1')o+=dvAt(J.wN);if(X.eq==='pl')o+=plAt(J.wN);
+if(X.clock&&t>0)o+='<circle cx="140" cy="58" r="15" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="M140 48 V58 L148 63" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>';
+return o}
+const MV={goblet:['M144 58 V112'],lunge:['M144 54 V116'],bulgare:['M146 56 V112'],rdl:['M44 70 H14'],hipthrust:['M146 140 V96'],floor:['M92 128 V82'],pushup:['M152 96 V132'],press:['M144 96 V36'],triceps:['M128 62 Q134 34 108 18'],row:['M134 98 V62'],curl:['M128 110 Q140 86 124 64'],plank:[''],twist:['M64 62 Q96 44 128 62',1],swing:['M84 136 Q142 132 134 102'],thruster:['M150 116 V36']};
+const GND='<line x1="12" y1="150" x2="156" y2="150" stroke="var(--line)" stroke-width="2"/>';
+const fig=id=>{const X=POSE[id],m=MV[id],arrow=!m[0]?'':`<path d="${m[0]}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" marker-end="url(#m-${id})"${m[1]?` marker-start="url(#m-${id})"`:''}/>`;
+return `<svg class="fig" viewBox="0 4 352 176" aria-hidden="true"><defs><marker id="m-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
+<g class="pA">${GND}${body(X,0)}</g>
 <path class="chev" d="M170 80 L180 90 L170 100" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="pB" transform="translate(184,0)"><line x1="12" y1="150" x2="156" y2="150" stroke="var(--line)" stroke-width="2"/><g opacity=".16">${FIG[id][0]}</g>${FIG[id][1]}${arrow}</g>
+<g class="pB" transform="translate(184,0)">${GND}<g opacity=".15">${body(X,0)}</g>${body(X,1)}${arrow}</g>
 <g class="lab" fill="var(--mute)" font-size="13" text-anchor="middle"><text x="84" y="172">Départ</text><text x="268" y="172">Arrivée</text></g><g class="lab"><circle cx="176" cy="40" r="13" fill="var(--acc)"/><path d="M172 33 L182 40 L172 47z" fill="#fff"/></g>
-<g class="an" transform="translate(92,0)"><line x1="12" y1="150" x2="156" y2="150" stroke="var(--line)" stroke-width="2"/><g class="a1">${FIG[id][0]}</g><g class="a2">${FIG[id][1]}</g><text x="84" y="172" fill="var(--mute)" font-size="13" text-anchor="middle">Touche pour arrêter</text></g></svg>`};
+<g class="an" transform="translate(92,0)">${GND}<g class="anim" data-id="${id}">${body(X,0)}</g><text x="84" y="172" fill="var(--mute)" font-size="13" text-anchor="middle">Touche pour arrêter</text></g></svg>`};
+const PLAY=new Set();let raf=0;
+function animLoop(ts){const rd=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const u=(ts/2800)%1,e=x=>(1-Math.cos(Math.PI*x))/2,t=rd?1:u<.4?e(u/.4):u<.5?1:u<.9?e(1-(u-.5)/.4):0;
+PLAY.forEach(g=>{if(!g.isConnected){PLAY.delete(g);return}g.innerHTML=body(POSE[g.dataset.id],t)});raf=PLAY.size?requestAnimationFrame(animLoop):0}
+function togglePlay(fb){const g=fb.querySelector('.anim');if(fb.classList.toggle('play'))PLAY.add(g);else PLAY.delete(g);if(PLAY.size&&!raf)raf=requestAnimationFrame(animLoop)}
 const DAY=document.querySelector('.day');
 const REPS={goblet:12,lunge:24,bulgare:20,rdl:12,hipthrust:15,floor:15,press:12,triceps:12,row:24,curl:12,twist:20,swing:15,thruster:12};
 const MULT={lunge:2,bulgare:2,floor:2,press:2,curl:2,thruster:2};
@@ -467,7 +486,7 @@ startTimer({sec:30,swing:true,html:lab('Repos'),next:()=>swingRound(e,k,r+1)})}}
 }
 
 DAY.addEventListener('click',ev=>{
-const fb0=ev.target.closest('.figb');if(fb0){fb0.classList.toggle('play');return}
+const fb0=ev.target.closest('.figb');if(fb0){togglePlay(fb0);return}
 const c=ev.target.closest('.ex');if(!c||!loaded)return;const e=EX.find(x=>x.id===c.dataset.id),k=key(sel),d=got(k);
 if(ev.target.closest('.chk')){setDone(e,!d.done.has(e.id));return}
 const b=ev.target.closest('button[data-a]');if(!b)return;audio();
