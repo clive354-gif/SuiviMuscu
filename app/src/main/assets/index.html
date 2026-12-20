@@ -83,6 +83,8 @@ header h1{font-family:Bungee,"Barlow Condensed",sans-serif;font-weight:400;font-
 .ex.on .act{background:var(--cell);color:var(--ink)}
 .mini{width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-size:22px}
 .kg{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px}
+.kg .kgu{line-height:1.2;font-size:14px}
+.kg .kgu b{display:block;color:var(--acc2);font-size:15px}
 .kg input{width:64px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;text-align:center;padding:0 6px}
 .done{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:500}
@@ -203,7 +205,7 @@ td.r,th.r{text-align:right}
 <h3>Par exercice (nombre de jours)</h3>
 <div class="rows" id="rows"></div>
 <h3>Poids utilisé (kg)</h3>
-<p class="sugl">Le poids de ton haltère ou de ta kettlebell, pas les répétitions. Tes séries sont comptées dans « Par exercice » et dans les chiffres en haut.</p>
+<p class="sugl">Le poids de ton haltère ou de ta kettlebell (« 2 × 10 » = deux haltères de 10 kg), pas les répétitions. Tes séries sont comptées dans « Par exercice » et dans les chiffres en haut.</p>
 <table><thead><tr><th>Exercice</th><th class="r">Début</th><th class="r">Dernière</th><th class="r">Max</th></tr></thead><tbody id="loads"></tbody></table>
 </section>
 
@@ -245,20 +247,20 @@ footer ol,footer ul{margin:8px 0 0;padding-left:20px}
 {
 const EX=[
 {id:'goblet',g:'Jambes et fessiers',m:'Cuisses, fessiers',n:'Goblet squat',d:'4 × 12 · kettlebell · repos 90 s',s:4,r:90},
-{id:'lunge',g:'Jambes et fessiers',m:'Cuisses, fessiers',n:'Fente arrière',d:'3 × 12 par jambe · haltères · repos 75 s',s:3,r:75},
-{id:'bulgare',g:'Jambes et fessiers',m:'Cuisses, fessiers',n:'Fente bulgare',d:'3 × 10 par jambe · pied arrière sur le canapé · repos 75 s',s:3,r:75},
+{id:'lunge',g:'Jambes et fessiers',m:'Cuisses, fessiers',n:'Fente arrière',d:'3 × 12 par jambe · 2 haltères · repos 75 s',s:3,r:75},
+{id:'bulgare',g:'Jambes et fessiers',m:'Cuisses, fessiers',n:'Fente bulgare',d:'3 × 10 par jambe · 2 haltères, pied arrière sur le canapé · repos 75 s',s:3,r:75},
 {id:'rdl',g:'Jambes et fessiers',m:'Arrière des cuisses, fessiers, bas du dos',n:'RDL',d:'3 × 12 · kettlebell à deux mains · repos 90 s',s:3,r:90},
 {id:'hipthrust',g:'Jambes et fessiers',m:'Fessiers, arrière des cuisses',n:'Hip thrust',d:'3 × 15 · dos sur le canapé, kettlebell sur les hanches · repos 60 s',s:3,r:60},
-{id:'floor',g:'Haut du corps : pousser',m:'Pectoraux, triceps',n:'Floor press',d:'3 × 15 · haltères · repos 60 s',s:3,r:60},
+{id:'floor',g:'Haut du corps : pousser',m:'Pectoraux, triceps',n:'Floor press',d:'3 × 15 · 2 haltères · repos 60 s',s:3,r:60},
 {id:'pushup',g:'Haut du corps : pousser',m:'Pectoraux, triceps, gainage',n:'Pompes',d:'3 × 10 · repos 60 s',s:3,r:60},
-{id:'press',g:'Haut du corps : pousser',m:'Épaules, triceps',n:'Développé épaules',d:'3 × 12 · haltères · repos 60 s',s:3,r:60},
+{id:'press',g:'Haut du corps : pousser',m:'Épaules, triceps',n:'Développé épaules',d:'3 × 12 · 2 haltères · repos 60 s',s:3,r:60},
 {id:'triceps',g:'Haut du corps : pousser',m:'Triceps',n:'Extension triceps',d:'3 × 12 · 1 haltère à deux mains · repos 60 s',s:3,r:60},
 {id:'row',g:'Haut du corps : tirer',m:'Dos, biceps',n:'Rowing un bras',d:'4 × 12 par bras · kettlebell · repos 60 s',s:4,r:60},
-{id:'curl',g:'Haut du corps : tirer',m:'Biceps',n:'Curl biceps',d:'3 × 12 · haltères · repos 60 s',s:3,r:60},
+{id:'curl',g:'Haut du corps : tirer',m:'Biceps',n:'Curl biceps',d:'3 × 12 · 2 haltères · repos 60 s',s:3,r:60},
 {id:'plank',g:'Abdos',m:'Abdos, gainage',n:'Gainage planche',d:'3 × 30 s · repos 45 s',s:3,r:45,hold:30},
 {id:'twist',g:'Abdos',m:'Abdos, obliques',n:'Russian twist',d:'3 × 20 · disque · repos 45 s',s:3,r:45},
 {id:'swing',g:'Cardio et tout le corps',m:'Fessiers, arrière des cuisses, cardio',n:'Swing',d:'10 tours : 30 s effort, 30 s repos',s:10,r:30,iv:true},
-{id:'thruster',g:'Cardio et tout le corps',m:'Cuisses, épaules, cardio',n:'Thruster',d:'3 × 12 · squat puis développé, haltères · repos 75 s',s:3,r:75}];
+{id:'thruster',g:'Cardio et tout le corps',m:'Cuisses, épaules, cardio',n:'Thruster',d:'3 × 12 · squat puis développé, 2 haltères · repos 75 s',s:3,r:75}];
 const sk=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const L=d=>sk(d,7,'var(--ink)');
 const F=d=>sk(d,7,'var(--far)');
@@ -356,7 +358,7 @@ for(let i=0;i<520;i++){w.setDate(w.getDate()-7);if(sessIn(w,7)>=3)st++;else brea
 $('streak').textContent=st;$('streakl').textContent=(st>1?'semaines':'semaine')+" d'affilée avec 3 jours d'entraînement";
 }
 function buildDay(){
-const k=key(sel),sug=suggest(k),card=(e,i)=>`<div class="ex" data-id="${e.id}"><button class="chk" role="checkbox" aria-checked="false"><span class="box">${check}</span><span><b>${e.n}</b><small>${e.d}</small></span><span class="n">${i+1}</span></button><button class="figb" aria-label="Animer le mouvement : ${e.n}">${fig(e.id)}</button><div class="mus"><span>Muscles : <b>${e.m}</b></span></div><div class="ctl">${e.iv?`<button class="act" data-a="iv">Chrono 30 s / 30 s</button>`:`<button class="act" data-a="set"></button><button class="mini" data-a="undo" aria-label="Retirer une série">−</button>`}${EQ[e.id]==='bw'?'':`<label class="kg"><input type="number" inputmode="decimal" step="0.5" min="0" data-a="kg" aria-label="Charge en kg${EQ[e.id]==='db'?' par haltère':''} pour ${e.n}">kg</label>`}</div></div>`;
+const k=key(sel),sug=suggest(k),card=(e,i)=>`<div class="ex" data-id="${e.id}"><button class="chk" role="checkbox" aria-checked="false"><span class="box">${check}</span><span><b>${e.n}</b><small>${e.d}</small></span><span class="n">${i+1}</span></button><button class="figb" aria-label="Animer le mouvement : ${e.n}">${fig(e.id)}</button><div class="mus"><span>Muscles : <b>${e.m}</b></span></div><div class="ctl">${e.iv?`<button class="act" data-a="iv">Chrono 30 s / 30 s</button>`:`<button class="act" data-a="set"></button><button class="mini" data-a="undo" aria-label="Retirer une série">−</button>`}${EQ[e.id]==='bw'?'':`<label class="kg"><input type="number" inputmode="decimal" step="0.5" min="0" data-a="kg" aria-label="Charge en kg${EQ[e.id]==='db'?' par haltère':''} pour ${e.n}"><span class="kgu">kg</span></label>`}</div></div>`;
 let g0='';
 $('sugbox').innerHTML=EX.map((e,i)=>sug.has(e.id)?card(e,i):'').join('');
 $('list').innerHTML=EX.map((e,i)=>sug.has(e.id)?'':`${e.g!==g0?(g0=e.g,`<h3 class="grp">${e.g}</h3>`):''}`+card(e,i)).join('');
@@ -375,12 +377,15 @@ if(e.iv)a.textContent=on?`Fait · ${n||e.s} tours`:(n?`Chrono 30 s / 30 s · ${n
 else a.textContent=on?`Fait · ${Math.max(n,e.s)}/${e.s} séries`:(e.hold?`Lancer ${e.hold} s · ${n}/${e.s}`:`Série faite · ${n}/${e.s}`);
 const inp=c.querySelector('input');
 if(inp&&document.activeElement!==inp){const v=d.kg[e.id];inp.value=v==null?'':v;inp.placeholder=eqKg(e.id)??lastKg(e.id,k)??''}
+kgUnit(c,e.id);
 });
 const n=pr(d).size,ns=Object.values(d.sets).reduce((a,b)=>a+(b||0),0);
 $('prog').textContent=n||ns?`Aujourd'hui : ${n} exercice${n>1?'s':''} · ${ns} série${ns>1?'s':''}`:'Rien de coché pour ce jour';
 }
 function lastDone(id,before){let bk='';for(const k in data)if(k<before&&k>bk&&pr(data[k]).has(id))bk=k;return bk}
 function suggest(k){const r=new Set(),gs=[...new Set(EX.map(e=>e.g))];gs.forEach(g=>{let best=null,bd='~';EX.filter(e=>e.g===g).forEach(e=>{const d=lastDone(e.id,k);if(d<bd){bd=d;best=e}});if(best)r.add(best.id)});return r}
+function kgUnit(c,id){const u=c.querySelector('.kgu');if(!u)return;const inp=c.querySelector('input');const v=parseFloat(String(inp.value||inp.placeholder).replace(',','.'));
+if(MULT[id]){u.innerHTML='kg ×2'+(isNaN(v)?'':`<b>= ${fmtKg(Math.round(v*2*100)/100)} kg</b>`)}else u.textContent='kg'}
 function lastKg(id,before){let best=null,bk='';for(const k in data){if(k<before&&k>bk&&data[k].kg[id]!=null){bk=k;best=data[k].kg[id]}}return best==null?null:String(best)}
 function stats(from,to){
 let sess=0,sets=0,tot=0,vk=0;const per={},ld={};EX.forEach(e=>{per[e.id]=0;ld[e.id]={first:null,last:null,max:null}});
@@ -410,7 +415,7 @@ $('calwrap').innerHTML=`<h3>Séances par mois</h3><div class="rows" style="margi
 }
 $('kpis').innerHTML=`<div class="kpi hot"><div class="big">${st.sess}</div><span>jours d'entraînement</span></div><div class="kpi"><div class="big">${st.tot}</div><span>exercices faits</span></div><div class="kpi"><div class="big">${st.sets}</div><span>séries</span></div><div class="kpi hot"><div class="big">${fmtV(st.vk)}</div><span>soulevés</span></div>`;
 const pm=Math.max(1,...EX.map(e=>st.per[e.id]));$('rows').innerHTML=EX.map(e=>`<div class="row"><span>${e.n}</span><div class="bar"><i style="width:${Math.round(st.per[e.id]/pm*100)}%"></i></div><b>${st.per[e.id]}</b></div>`).join('');
-$('loads').innerHTML=EX.filter(e=>EQ[e.id]!=='bw').map(e=>{const l=st.ld[e.id];return`<tr><td>${e.n}</td><td class="r">${fmtKg(l.first)}</td><td class="r ${l.last!=null&&l.first!=null&&l.last>l.first?'up':''}">${fmtKg(l.last)}</td><td class="r">${fmtKg(l.max)}</td></tr>`}).join('');
+$('loads').innerHTML=EX.filter(e=>EQ[e.id]!=='bw').map(e=>{const l=st.ld[e.id],fk=v=>v==null?'–':(MULT[e.id]?'2 × '+fmtKg(v):fmtKg(v));return`<tr><td>${e.n}</td><td class="r">${fk(l.first)}</td><td class="r ${l.last!=null&&l.first!=null&&l.last>l.first?'up':''}">${fk(l.last)}</td><td class="r">${fk(l.max)}</td></tr>`}).join('');
 }
 function renderEq(){
 for(const f of['kb','dbb','dbp','pl']){const i=$('c-'+f);if(document.activeElement!==i)i.value=cfg[f]==null?'':cfg[f]}
@@ -465,6 +470,7 @@ startTimer({sec:e.r,html:n>=e.s?`<b>${e.n} terminé</b>Repos avant l'exercice su
 if(a==='undo'){const n=Math.max(0,(d.sets[e.id]||0)-1);d.sets[e.id]=n;if(n<e.s)d.done.delete(e.id);dropKg(d,e.id);save(k);render()}
 if(a==='iv'){if(d.done.has(e.id))return;autoKg(d,e.id);swingRound(e,k,(d.sets[e.id]||0)+1)}
 });
+DAY.addEventListener('input',ev=>{const i=ev.target.closest('input[data-a=kg]');if(i){const c=i.closest('.ex');kgUnit(c,c.dataset.id)}});
 DAY.addEventListener('change',ev=>{
 const inp=ev.target.closest('input[data-a=kg]');if(!inp||!loaded)return;
 const id=inp.closest('.ex').dataset.id,k=key(sel),d=got(k),v=parseFloat(String(inp.value).replace(',','.'));
