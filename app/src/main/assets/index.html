@@ -283,6 +283,7 @@ const EX=[
 {id:'row',g:'Haut du corps : tirer',m:'Dos, biceps',n:'Rowing un bras',d:'4 × 12 par bras · kettlebell · repos 60 s',s:4,r:60},
 {id:'curl',g:'Haut du corps : tirer',m:'Biceps',n:'Curl biceps',d:'3 × 12 · 2 haltères · repos 60 s',s:3,r:60},
 {id:'plank',g:'Abdos',m:'Abdos, gainage',n:'Gainage planche',d:'3 × 30 s · repos 45 s',s:3,r:45,hold:30},
+{id:'legraise',g:'Abdos',m:'Abdos (surtout le bas)',n:'Relevé de jambes',d:'3 × 12 · allongé, bas du dos collé au sol · repos 45 s',s:3,r:45},
 {id:'twist',g:'Abdos',m:'Abdos, obliques',n:'Russian twist',d:'3 × 20 · disque · repos 45 s',s:3,r:45},
 {id:'swing',g:'Cardio et tout le corps',m:'Fessiers, arrière des cuisses, cardio',n:'Swing',d:'10 tours : 30 s effort, 30 s repos',s:10,r:30,iv:true},
 {id:'thruster',g:'Cardio et tout le corps',m:'Cuisses, épaules, cardio',n:'Thruster',d:'3 × 12 · squat puis développé, 2 haltères · repos 75 s',s:3,r:75}];
@@ -311,9 +312,11 @@ triceps:{eq:'one',P:['tri'],S:['delt'],c:['Tends les bras · souffle','Plie les 
 row:{eq:'kb',prop:[122,112,84],handF:[132,109],P:['back'],S:['bi','rdelt'],c:['Tire le coude · souffle','Redescends · inspire'],A:{hip:[72,84],to:75,aN:[58,145],aF:[86,145],arm:[0,0]},B:{hip:[72,84],to:75,aN:[58,145],aF:[86,145],arm:[-120,14]}},
 curl:{eq:'disc',P:['bi'],S:['fore'],c:['Monte · souffle','Redescends · inspire'],A:{...UP,arm:[-2,6]},B:{...UP,arm:[8,150]}},
 plank:{hands:[157,146],hold:1,P:['abs'],S:['delt','glute'],c:['Tiens, corps droit · respire','Tiens, corps droit · respire'],A:{hip:[97.4,129.4],to:82.3,aN:[34,138],aF:[36,138],fN:62,fF:62},B:{hip:[97.4,128.6],to:82.8,aN:[34,138],aF:[36,138],fN:62,fF:62}},
+legraise:{legs:[97,170],P:['abs'],S:['quad'],c:['Monte les jambes · souffle','Redescends lentement · inspire'],A:{hip:[112,140],to:-90,aN:[0,0],aF:[0,0],arm:[84,90]},B:{hip:[112,140],to:-90,aN:[0,0],aF:[0,0],arm:[84,90]}},
 twist:{front:'twist',P:['obl'],S:['abs'],c:['Tourne à droite','Tourne à gauche']},
 swing:{eq:'kb',rot:1,fast:1,P:['glute','ham'],S:['lowback','delt'],c:['Claque les hanches · souffle','Laisse redescendre · inspire'],A:{hip:[82,93],to:68,aN:SA,aF:SF,arm:[-36,-40]},B:{...UP,arm:[84,88]}},
 thruster:{eq:'db',P:['quad','glute'],S:['delt','tri'],c:['Remonte et pousse · souffle','Redescends · inspire'],A:{...SQ,arm:[42,164]},B:{...UP,arm:[176,180]}}};
+const smiley=(d,k)=>{const o=(1.2+4.2*Math.min(1,k)).toFixed(1);return`<circle r="11.500" fill="#ffd93b" stroke="${C.edge}" stroke-width="1.300"/><path d="M-9 5A10.300 10.300 0 0 0 8 6.500A11.500 11.500 0 0 1-9 5Z" fill="#f2a51f" opacity=".7"/><path d="M${d-5} 3.500Q${d} 5.500 ${d+5} 3.500Q${d+4} ${3.5+ +o} ${d} ${4+ +o}Q${d-4} ${3.5+ +o} ${d-5} 3.500Z" fill="#7a1230" stroke="${C.edge}" stroke-width="1" stroke-linejoin="round"/><path d="M${d-4} 4Q${d} 5.700 ${d+4} 4L${d+3.4} 5.500Q${d} 6.800 ${d-3.4} 5.500Z" fill="#fff"/><path d="M${d?-10.8:-11} -3.500H${d?9:11}" stroke="#120626" stroke-width="1.700"/><path d="M${d-8} -5H${d-.8}Q${d-.4} 1.500 ${d-4.4} 1.500Q${d-8.200} 1.500 ${d-8} -5ZM${d+.8} -5H${d+8}Q${d+8.200} 1.500 ${d+4.400} 1.500Q${d+.4} 1.500 ${d+.8} -5Z" fill="#120626"/><path d="M${d-6.500} -3.800L${d-4.500} -.5M${d+2.300} -3.800L${d+4.300} -.5" stroke="#1fe6d6" stroke-width="1.400" stroke-linecap="round"/>`};
 /* volumes */
 function limb(a,b,r1,r2,c,o=''){const u=un(a,b),n=[-u[1],u[0]],q=(p,r,s)=>pt([p[0]+n[0]*r*s,p[1]+n[1]*r*s]);return`<path d="M${q(a,r1,1)} A${r1} ${r1} 0 0 1 ${q(a,r1,-1)} L${q(b,r2,-1)} A${r2} ${r2} 0 0 1 ${q(b,r2,1)}Z" fill="${c}" ${o}/>`.replace(/0 0 1/g,'0 0 1')}
 const EDG=`stroke="${C.edge}" stroke-width="1.1" stroke-linejoin="round"`;
@@ -326,8 +329,9 @@ const kbell=(p,a)=>`<g transform="translate(${pt(p)}) rotate(${f1(-a)})"><path d
 const dumb=(p,a,far)=>{const c=far?C.eqF:C.eq;return`<g transform="translate(${pt(p)}) rotate(${f1(a)})"><path d="M-13 0H13" stroke="${far?C.eqF:'#e8f7f7'}" stroke-width="2.600"/><rect x="-11.500" y="-7" width="4.500" height="14" rx="1.500" fill="${c}"/><rect x="7" y="-7" width="4.500" height="14" rx="1.500" fill="${c}"/></g>`};
 const disc=(p,far,r=8)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${far?C.eqF:C.eq}" ${EDG}/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r*.62}" fill="none" stroke="${C.eqD}" stroke-width="1.200"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.200" fill="#e8f7f7"/>`;
 function solve(X,t){const A=X.A,B=X.B,J={};J.hip=mixP(A.hip,B.hip,t);J.to=mix(A.to,B.to,t);const u=[Math.sin(J.to*RAD),-Math.cos(J.to*RAD)],f=[-u[1],u[0]];J.u=u;J.f=f;J.sh=add(J.hip,u,LB);
-const aN=mixP(A.aN,B.aN,t),aF=mixP(A.aF,B.aF,t);if(X.lift)aF[1]-=X.lift*Math.sin(Math.PI*t);
-[J.kN,J.aN]=joint(J.hip,aN,LT,LS,1);const hF=add(J.hip,f,1);J.hF=hF;[J.kF,J.aF]=joint(hF,aF,LT,LS,1);J.fN=mix(A.fN||0,B.fN||0,t);J.fF=mix(A.fF||0,B.fF||0,t);
+const aN=mixP(A.aN,B.aN,t),aF=mixP(A.aF,B.aF,t);if(X.legs){const a=mix(X.legs[0],X.legs[1],t),q=add(J.hip,dirA(a),LT+LS-.6);aN[0]=q[0];aN[1]=q[1];aF[0]=q[0]+2;aF[1]=q[1]}
+if(X.lift)aF[1]-=X.lift*Math.sin(Math.PI*t);
+[J.kN,J.aN]=joint(J.hip,aN,LT,LS,1);const hF=add(J.hip,f,1);J.hF=hF;[J.kF,J.aF]=joint(hF,aF,LT,LS,1);J.fN=mix(A.fN||0,B.fN||0,t);J.fF=mix(A.fF||0,B.fF||0,t);if(X.legs)J.fN=J.fF=-mix(X.legs[0],X.legs[1],t);
 const arm=s=>{if(X.hands){const T=X.hands==='hip'?add(add(J.hip,f,13),u,6):X.hands;return joint(s,T,LU,LF,-1)}const a=mix(A.arm[0],B.arm[0],t),b=mix(A.arm[1],B.arm[1],t),e=add(s,dirA(a),LU);J.fa=b;return[e,add(e,dirA(b),LF)]};
 J.sN=add(J.sh,f,-1);J.sF=add(J.sh,f,2.5);[J.eN,J.wN]=arm(J.sN);if(X.handF)[J.eF,J.wF]=joint(J.sF,X.handF,LU,LF,-1);else [J.eF,J.wF]=arm(J.sF);return J}
 /* effort : le muscle gonfle et s'éclaire pendant la poussée */
@@ -340,7 +344,7 @@ const load=(w,far)=>{if(X.eq==='db')return dumb(add(w,[0,1],2),0,far);if(X.eq===
 o+=leg(J.hF,J.kF,J.aF,J.fF,1)+load(J.wF,1)+arm(J.sF,J.eF,J.wF,1);
 /* tête */
 const nk=add(J.sh,u,3),hd=add(nk,u,14);o+=limb(J.sh,add(nk,u,7),5,4.2,C.torso,EDG);
-o+=`<g transform="translate(${pt(hd)}) rotate(${f1(ang+90)})"><path d="M-7.500 0C-8-6-4-10 1-10C6-10 8.500-6 8-2L10 1.500L8 2.500C8 7 5.500 9 2 9C-3 9-7 5-7.500 0Z" fill="${C.near}" ${EDG}/><path d="M-7.700 2C-9.500-7-4-11.500 1.500-11C6-10.700 8.300-8 8.200-5C4-7.500 0-6-1-2C-2 1-5 3-7.700 2Z" fill="${C.hair}"/><circle cx="5" cy="-1" r=".9" fill="${C.edge}"/></g>`;
+o+=`<g transform="translate(${pt(hd)}) rotate(${f1(ang+90)})">${smiley(2,k)}</g>`;
 /* tronc : dos, cage, taille, bassin */
 const P=(l,z)=>pt(add(add(J.hip,u,l),f,z));
 o+=`<path d="M${P(-6,-6)} C${P(2,-12)} ${P(8,-9)} ${P(15,-6)} C${P(24,-9)} ${P(34,-11)} ${P(43,-5)} C${P(46,0)} ${P(43,6)} ${P(38,8)} C${P(32,11)} ${P(25,9)} ${P(18,7)} C${P(10,7)} ${P(4,9)} ${P(-4,7)} C${P(-9,4)} ${P(-10,-2)} ${P(-6,-6)}Z" fill="${C.torso}" ${EDG}/>`;
@@ -355,19 +359,19 @@ if(X.eq==='kb'&&!X.handF&&!X.rot)o+=kbell(add(J.wN,[0,1],1),0);if(X.rot)o+=kbell
 if(X.handF)o+=kbell(add(J.wN,[0,1],1),0);
 if(X.eq==='one')o+=dumb(add(J.wN,[-.3,1],8),90);
 if(X.eq==='disc')o+=arm(J.sN,J.eN,J.wN,0)+load(J.wN,0);else o+=load(J.wN,0)+arm(J.sN,J.eN,J.wN,0);
-J.track=X.eq==='hip'?add(J.hip,f,20):X.hands?J.sh:J.wN;side.J=J;return o}
+J.track=X.legs?J.aN:X.eq==='hip'?add(J.hip,f,20):X.hands?J.sh:J.wN;side.J=J;return o}
 /* vues de face */
-function faceHead(x,y){return`<path d="M${x-7} ${y}C${x-8} ${y-12} ${x+8} ${y-12} ${x+7} ${y}C${x+6} ${y+7} ${x+3} ${y+10} ${x} ${y+10}C${x-3} ${y+10} ${x-6} ${y+7} ${x-7} ${y}Z" fill="${C.near}" ${EDG}/><path d="M${x-7.600} ${y-1}C${x-10} ${y-13} ${x+10} ${y-13} ${x+7.600} ${y-1}C${x+5} ${y-6} ${x-3} ${y-7} ${x-7.600} ${y-1}Z" fill="${C.hair}"/><circle cx="${x-2.700}" cy="${y+.5}" r=".9" fill="${C.edge}"/><circle cx="${x+2.700}" cy="${y+.5}" r=".9" fill="${C.edge}"/>`}
+function faceHead(x,y,k=.5){return`<g transform="translate(${f1(x)} ${f1(y)})">${smiley(0,k)}</g>`}
 function frontV(X,t,k=.5){const M=tone(X,k),g=M.g,cx=110;let o='';
 if(X.front==='press'){for(const s of[-1,1]){const h=[cx+s*7,84],kn=[cx+s*10,115],a=[cx+s*11,144];o+=limb(kn,a,5.2,3.2,C.near,EDG)+limb(h,kn,8.2,5.4,C.near,EDG)+`<path d="M${a[0]-5} ${a[1]-2}L${a[0]-6} 149Q${a[0]} 152 ${a[0]+6} 149L${a[0]+5} ${a[1]-2}Z" fill="${C.shoe}" ${EDG}/>`}
-o+=limb([cx,44],[cx,32],5,4.4,C.torso,EDG)+faceHead(cx,24);
+o+=limb([cx,44],[cx,32],5,4.4,C.torso,EDG)+faceHead(cx,22,k);
 o+=`<path d="M${cx-17} 43C${cx-12} 38 ${cx+12} 38 ${cx+17} 43C${cx+16} 55 ${cx+11} 62 ${cx+11} 71C${cx+12} 78 ${cx+15} 84 ${cx+13} 90C${cx+5} 95 ${cx-5} 95 ${cx-13} 90C${cx-15} 84 ${cx-12} 78 ${cx-11} 71C${cx-11} 62 ${cx-16} 55 ${cx-17} 43Z" fill="${C.torso}" ${EDG}/><path d="M${cx} 47V60M${cx-10} 60Q${cx-5} 63 ${cx} 60Q${cx+5} 63 ${cx+10} 60M${cx} 63V82" stroke="#a797cc" stroke-width="1" fill="none"/>`;
 const ua=mix(52,163,t),fa=mix(181,174,t);for(const s of[-1,1]){const S=[cx+s*17,45],d=a=>[Math.sin(a*RAD)*s,Math.cos(a*RAD)],e=add(S,d(ua),LU),w=add(e,d(fa),LF);frontV.w=w;
 o+=limb(S,e,5.4,4.1,C.near,EDG)+limb(e,w,4.1,2.8,C.near,EDG)+mus(S,e,.15,.95,-1.6*s,3.300*g,C.S)+el(add(S,d(ua),2),7*g,5.4*g,Math.atan2(e[1]-S[1],e[0]-S[0])/RAD,C.P)+dumb(add(w,[0,-1],2),0)+`<circle cx="${f1(w[0])}" cy="${f1(w[1]-2)}" r="3.400" fill="${C.near}" ${EDG}/>`}
 frontV.tr=frontV.w;return o}
 /* twist */
 const r=mix(-1,1,t),sx=r*5,py=104-9*(1-r*r),px=cx+r*41,L=[cx+sx-15+Math.abs(r)*3,82+r*3],R=[cx+sx+15-Math.abs(r)*3,82-r*3];
-o+=limb([cx+sx,82],[cx+sx*1.3,71],5,4.300,C.torso,EDG)+faceHead(cx+sx*1.5+r*2,62);
+o+=limb([cx+sx,82],[cx+sx*1.3,71],5,4.300,C.torso,EDG)+faceHead(cx+sx*1.5+r*2,61,k);
 o+=`<path d="M${pt(L)}Q${cx+sx} 75 ${pt(R)}C${f1(R[0]+1)} 96 ${cx+12+sx*.4} 104 ${cx+13} 122Q${cx} 131 ${cx-13} 122C${cx-12+sx*.4} 104 ${f1(L[0]-1)} 96 ${pt(L)}Z" fill="${C.torso}" ${EDG}/>`;
 for(let i=0;i<3;i++)for(const s of[-1,1])o+=`<rect x="${f1(cx+sx*(.7-i*.2)+(s<0?-6:.8))}" y="${98+i*7}" width="5.200" height="6" rx="1.800" fill="${C.S}"/>`;
 for(const s of[-1,1]){const on=s*r>0?1:.55,x=cx+s*10+sx*.4;o+=`<path d="M${f1(x-s*1.500)} 96Q${f1(x+s*4.500*g)} 106 ${f1(x+s*1.500)} 120Q${f1(x-s*3)} 110 ${f1(x-s*1.500)} 96Z" fill="${C.P}" opacity="${on}"/>`}
@@ -378,7 +382,7 @@ const drawAt=(X,t,k)=>X.front?frontV(X,t,k):side(X,t,k);
 const trackAt=(X,t)=>{drawAt(X,t,0);return X.front?frontV.tr:side.J.track};
 const GHOST={};
 function fig(id){const X=EXO[id];if(!GHOST[id]){const pts=[];for(let i=0;i<=16;i++)pts.push(pt(trackAt(X,i/16)));GHOST[id]=X.hold?'':`<g opacity=".13">${drawAt(X,0,0)}${drawAt(X,1,0)}</g>`;GHOST[id+'t']=X.hold?'':`<path d="M${pts.join(' L')}" fill="none" stroke="#ff9a3c" stroke-width="1.800" stroke-dasharray="1 4.500" stroke-linecap="round"/>`}
-return`<svg class="fig" viewBox="${["floor","pushup","plank","hipthrust","twist"].includes(id)?"0 40 220 122":"0 -18 220 180"}" aria-hidden="true"><ellipse cx="108" cy="151.500" rx="88" ry="4" fill="#0e061d" opacity=".55"/><path d="M8 150.500H212" stroke="#43276e" stroke-width="1.500"/>${GHOST[id]}<g class="anim" data-id="${id}">${drawAt(X,0,.2)}</g>${GHOST[id+'t']}<circle class="dot" r="2.800" fill="#ff9a3c" cx="-20" cy="-40"/></svg><span class="cue">${X.c[0]}</span><span class="pz" aria-hidden="true">❚❚</span>`}
+return`<svg class="fig" viewBox="${["floor","pushup","plank","hipthrust","twist","legraise"].includes(id)?"0 40 220 122":"0 -18 220 180"}" aria-hidden="true"><ellipse cx="108" cy="151.500" rx="88" ry="4" fill="#0e061d" opacity=".55"/><path d="M8 150.500H212" stroke="#43276e" stroke-width="1.500"/>${GHOST[id]}<g class="anim" data-id="${id}">${drawAt(X,0,.2)}</g>${GHOST[id+'t']}<circle class="dot" r="2.800" fill="#ff9a3c" cx="-20" cy="-40"/></svg><span class="cue">${X.c[0]}</span><span class="pz" aria-hidden="true">❚❚</span>`}
 const PLAY=new Map();let raf=0;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const calm=()=>document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(fb,ms){const g=fb.querySelector('.anim'),X=EXO[g.dataset.id],up=X.c[0].includes('souffle'),slow=1900,quick=1150,a=X.fast?650:X.front==='twist'?1000:up?quick:slow,b=X.fast?750:X.front==='twist'?1000:up?slow:quick,h=X.fast?120:380,T=a+b+2*h;let m=ms%T,t,k,ph=0;
@@ -394,7 +398,7 @@ return{fig,togglePlay,watchFigs}})();
 const DAY=document.querySelector('.day');
 const REPS={goblet:12,lunge:24,bulgare:20,rdl:12,hipthrust:15,floor:15,press:12,triceps:12,row:24,curl:12,twist:20,swing:15,thruster:12};
 const MULT={lunge:2,bulgare:2,floor:2,press:2,curl:2,thruster:2};
-const EQ={goblet:'kb',row:'kb',swing:'kb',rdl:'kb',hipthrust:'kb',floor:'db',lunge:'db',bulgare:'db',press:'db',triceps:'db',curl:'db',thruster:'db',twist:'pl',pushup:'bw',plank:'bw'};
+const EQ={goblet:'kb',row:'kb',swing:'kb',rdl:'kb',hipthrust:'kb',floor:'db',lunge:'db',bulgare:'db',press:'db',triceps:'db',curl:'db',thruster:'db',twist:'pl',pushup:'bw',plank:'bw',legraise:'bw'};
 let cfg={kb:16,dbb:2,dbp:8,pl:10};
 const dbTot=()=>cfg.dbb==null&&cfg.dbp==null?null:Math.round(((cfg.dbb||0)+(cfg.dbp||0))*100)/100;
 const eqKg=id=>{const t=EQ[id];return t==='db'?dbTot():cfg[t]??null};
