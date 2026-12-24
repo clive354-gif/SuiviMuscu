@@ -15,10 +15,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Clive354-muscu.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Muscu.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Clive354 muscu v1.${{ github.run_number }}
-          body: Télécharge Clive354-muscu.apk ci-dessous sur ton téléphone, ouvre-le et autorise l'installation.
-          files: Clive354-muscu.apk
+          name: Muscu v1.${{ github.run_number }}
+          body: Télécharge Muscu.apk ci-dessous sur ton téléphone, ouvre-le et autorise l'installation.
+          files: Muscu.apk

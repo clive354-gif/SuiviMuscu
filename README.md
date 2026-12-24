@@ -1,10 +1,10 @@
-# Clive354 muscu
+# Muscu
 
 Appli Android de suivi d'entraînement à la maison.
 
 ## Installer sur le téléphone
 1. Onglet **Releases** de ce dépôt → dernière version.
-2. Télécharge `Clive354-muscu.apk`, ouvre-le et autorise l'installation.
+2. Télécharge `Muscu.apk`, ouvre-le et autorise l'installation.
 3. Pour mettre à jour : installe la nouvelle version par-dessus, l'historique est conservé.
 
 ## Bon à savoir
