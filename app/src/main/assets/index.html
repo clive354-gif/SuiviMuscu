@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#170a2e;--card:#241145;--ink:#fff4fb;--mute:#c8b2e0;--line:#43276e;--acc:#ff2d95;--acc2:#1fe6d6;--sun:#ff9a3c;--cell:#2f1856;--far:#8f74b5;--on2:#170a2e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:180px}
 h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -38,6 +38,8 @@ header h1{text-align:center;font-family:Bungee,"Barlow Condensed",sans-serif;fon
 .dots i.on{background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
 #status{font-size:13px;opacity:.9;margin-top:10px;min-height:1em}
 </style>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tab-s">
 <header><svg class="scene" viewBox="0 0 260 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <circle cx="170" cy="150" r="70" fill="#ffd36b" opacity=".85"/>
 <g fill="#ff9a3c"><rect x="96" y="150" width="148" height="7"/><rect x="96" y="166" width="148" height="9"/><rect x="96" y="184" width="148" height="11"/></g>
@@ -79,7 +81,9 @@ header h1{text-align:center;font-family:Bungee,"Barlow Condensed",sans-serif;fon
 @keyframes fb{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
 .mus{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin:0 0 8px}
 .mus b{color:var(--ink);font-weight:600}
-.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.ctl .act{grid-column:1/-1}
+.ctl .kg{justify-self:start}
 .act{flex:1;min-height:48px;border-radius:24px;border:0;background:var(--acc2);color:var(--on2);box-shadow:0 0 14px rgba(31,230,214,.35);font-size:15px;padding:0 10px;overflow:hidden;text-overflow:ellipsis;font-weight:600;padding:0 16px;white-space:nowrap}
 .ex.on .act{background:var(--cell);color:var(--ink)}
 .mini{width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-size:22px}
@@ -100,23 +104,6 @@ header h1{text-align:center;font-family:Bungee,"Barlow Condensed",sans-serif;fon
 .prog{flex:1;color:var(--mute);font-size:14px;text-align:right}
 .full{color:var(--acc);font-weight:600}
 </style>
-<style>
-.cheer{padding-top:16px}
-.cheerbox{border-radius:18px;padding:16px 18px;background:linear-gradient(120deg,#2a0f55,#5a1a8f 55%,#ff2d95);border:1px solid var(--acc);box-shadow:0 0 22px rgba(255,45,149,.3)}
-.cheerbox .lab{font-size:13px;color:#ffd7ec;text-transform:none}
-.cheerbox .big{font-size:48px;color:#fff;text-shadow:0 0 14px rgba(31,230,214,.7),3px 3px 0 #170a2e}
-#cheer{font-weight:600;font-size:17px;margin-top:4px}
-#cheersub{font-size:13px;color:#ffd7ec;margin-top:6px}
-#toast{position:fixed;left:50%;top:14px;width:max-content;transform:translate(-50%,-160%);z-index:9;max-width:min(92vw,520px);background:var(--acc2);color:var(--on2);font-weight:700;padding:12px 18px;border-radius:16px;box-shadow:0 0 24px rgba(31,230,214,.7);transition:transform .3s;text-align:center}
-#toast.show{transform:translate(-50%,0)}
-</style>
-<div id="toast" role="status" aria-live="polite"></div>
-<section class="cheer wrap" aria-label="Encouragements"><div class="cheerbox">
-<div class="lab">Poids total soulevé · 30 derniers jours</div>
-<div class="big" id="t30">0 kg</div>
-<div id="cheer"></div>
-<div id="cheersub"></div>
-</div></section>
 
 <style>
 .eqs{padding-top:16px}
@@ -191,6 +178,42 @@ th{color:var(--mute);font-weight:500}
 td.r,th.r{text-align:right}
 .up{color:var(--acc);font-weight:600}
 </style>
+<style>
+footer{padding:18px 0 40px;color:var(--mute);font-size:14px}
+footer details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+footer summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
+footer ol,footer ul{margin:8px 0 0;padding-left:20px}
+</style>
+<footer class="wrap">
+<details><summary>Comment s'en servir pendant la séance</summary>
+<ul><li>L'écran reste allumé tant que l'appli est ouverte.</li><li>Poids total soulevé : séries faites × répétitions prévues × charge (×2 quand tu as un haltère dans chaque main). Les pompes et le gainage ne comptent pas dans ce total.</li><li>Après chaque série, touche « Série faite » : le compteur avance et le chrono de repos démarre, avec un bip à la fin.</li><li>À la dernière série, l'exercice se coche tout seul.</li><li>Une seule série suffit pour que l'exercice et la journée comptent ; la case se coche quand toutes les séries prévues sont faites.</li><li>Pas besoin de tout faire : suis la suggestion du jour en haut (un exercice par groupe, celui que tu as fait le moins récemment) ou pioche dans les autres exercices. Tout ce que tu fais est compté.</li><li>Gainage : « Lancer 30 s » chronomètre la planche, puis le repos.</li><li>Pour les swings, lance le chrono 30 s / 30 s.</li><li>Touche un dessin (bouton ▶) pour voir le mouvement en boucle ; touche encore pour arrêter.</li><li>Renseigne une fois « Mon matériel » : la charge de chaque exercice est notée toute seule. Change-la dans sa case si tu as ajouté ou retiré des disques.</li></ul></details>
+<details><summary>Avec ta Galaxy Fit3</summary>
+<p style="margin:8px 0 0">Lance une séance « Musculation » sur la montre au début de l'entraînement : la fréquence cardiaque et les calories iront dans Samsung Health. Ici, tu suis les exercices, les séries et les charges.</p></details>
+<details><summary>Sauvegarder ou restaurer</summary>
+<p style="margin:8px 0">L'historique est gardé dans l'appli, sur ce téléphone. Avant de la désinstaller ou de changer de téléphone, copie ce texte et garde-le (notes, mail) ; colle-le ici plus tard pour tout récupérer.</p>
+<textarea id="bk" rows="4" style="width:100%;font:14px monospace;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+<div class="done"><button class="btn" id="bkshow">Afficher ma sauvegarde</button><button class="btn" id="bkload">Restaurer ce texte</button></div>
+<p id="bkmsg" style="margin:6px 0 0"></p></details>
+</footer>
+</div>
+<div id="tab-h" hidden>
+<div class="wrap htitle"><h2>Historique</h2></div>
+<style>
+.cheer{padding-top:16px}
+.cheerbox{border-radius:18px;padding:16px 18px;background:linear-gradient(120deg,#2a0f55,#5a1a8f 55%,#ff2d95);border:1px solid var(--acc);box-shadow:0 0 22px rgba(255,45,149,.3)}
+.cheerbox .lab{font-size:13px;color:#ffd7ec;text-transform:none}
+.cheerbox .big{font-size:48px;color:#fff;text-shadow:0 0 14px rgba(31,230,214,.7),3px 3px 0 #170a2e}
+#cheer{font-weight:600;font-size:17px;margin-top:4px}
+#cheersub{font-size:13px;color:#ffd7ec;margin-top:6px}
+#toast{position:fixed;left:50%;top:14px;width:max-content;transform:translate(-50%,-160%);z-index:9;max-width:min(92vw,520px);background:var(--acc2);color:var(--on2);font-weight:700;padding:12px 18px;border-radius:16px;box-shadow:0 0 24px rgba(31,230,214,.7);transition:transform .3s;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+</style>
+<section class="cheer wrap" aria-label="Encouragements"><div class="cheerbox">
+<div class="lab">Poids total soulevé · 30 derniers jours</div>
+<div class="big" id="t30">0 kg</div>
+<div id="cheer"></div>
+<div id="cheersub"></div>
+</div></section>
 <section class="stats wrap" aria-label="Bilans">
 <div class="tabs" role="tablist">
 <button role="tab" id="tm" aria-selected="true">Mois</button>
@@ -210,26 +233,18 @@ td.r,th.r{text-align:right}
 <table><thead><tr><th>Exercice</th><th class="r">Début</th><th class="r">Dernière</th><th class="r">Max</th></tr></thead><tbody id="loads"></tbody></table>
 </section>
 
-<style>
-footer{padding:18px 0 40px;color:var(--mute);font-size:14px}
-footer details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
-footer summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
-footer ol,footer ul{margin:8px 0 0;padding-left:20px}
-</style>
-<footer class="wrap">
-<details><summary>Comment s'en servir pendant la séance</summary>
-<ul><li>L'écran reste allumé tant que l'appli est ouverte.</li><li>Poids total soulevé : séries faites × répétitions prévues × charge (×2 quand tu as un haltère dans chaque main). Les pompes et le gainage ne comptent pas dans ce total.</li><li>Après chaque série, touche « Série faite » : le compteur avance et le chrono de repos démarre, avec un bip à la fin.</li><li>À la dernière série, l'exercice se coche tout seul.</li><li>Une seule série suffit pour que l'exercice et la journée comptent ; la case se coche quand toutes les séries prévues sont faites.</li><li>Pas besoin de tout faire : suis la suggestion du jour en haut (un exercice par groupe, celui que tu as fait le moins récemment) ou pioche dans les autres exercices. Tout ce que tu fais est compté.</li><li>Gainage : « Lancer 30 s » chronomètre la planche, puis le repos.</li><li>Pour les swings, lance le chrono 30 s / 30 s.</li><li>Touche un dessin (bouton ▶) pour voir le mouvement en boucle ; touche encore pour arrêter.</li><li>Renseigne une fois « Mon matériel » : la charge de chaque exercice est notée toute seule. Change-la dans sa case si tu as ajouté ou retiré des disques.</li></ul></details>
-<details><summary>Avec ta Galaxy Fit3</summary>
-<p style="margin:8px 0 0">Lance une séance « Musculation » sur la montre au début de l'entraînement : la fréquence cardiaque et les calories iront dans Samsung Health. Ici, tu suis les exercices, les séries et les charges.</p></details>
-<details><summary>Sauvegarder ou restaurer</summary>
-<p style="margin:8px 0">L'historique est gardé dans l'appli, sur ce téléphone. Avant de la désinstaller ou de changer de téléphone, copie ce texte et garde-le (notes, mail) ; colle-le ici plus tard pour tout récupérer.</p>
-<textarea id="bk" rows="4" style="width:100%;font:14px monospace;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
-<div class="done"><button class="btn" id="bkshow">Afficher ma sauvegarde</button><button class="btn" id="bkload">Restaurer ce texte</button></div>
-<p id="bkmsg" style="margin:6px 0 0"></p></details>
-</footer>
 
+</div>
+<nav id="tabs" aria-label="Onglets"><button id="tb-s" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Séance</button><button id="tb-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Historique</button></nav>
 <style>
-#timer{position:fixed;left:0;right:0;bottom:0;background:#0e061d;color:#fff;border-top:3px solid var(--acc);box-shadow:0 -6px 24px rgba(255,45,149,.35);padding:12px 0 calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s;z-index:5}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#0e061d;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;min-height:62px;border:0;background:none;color:var(--mute);font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#tabs svg{width:24px;height:24px}
+#tabs button[aria-current=page]{color:var(--acc2);text-shadow:0 0 10px rgba(31,230,214,.6)}
+.htitle{padding-top:20px}.htitle h2{font-family:Bungee,"Barlow Condensed",sans-serif;font-weight:400;font-size:28px;color:var(--acc);text-shadow:0 0 12px rgba(255,45,149,.45)}
+</style>
+<style>
+#timer{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:#0e061d;color:#fff;border-top:3px solid var(--acc);box-shadow:0 -6px 24px rgba(255,45,149,.35);padding:12px 0 calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s;z-index:5}
 #timer.show{transform:none}
 #timer .wrap{display:flex;align-items:center;gap:10px}
 #tlab{flex:1;font-size:14px;line-height:1.3}
@@ -514,8 +529,10 @@ $('dtoday').onclick=()=>{sel=today();ref=today();render()};
 $('tm').onclick=()=>{mode='m';renderStats()};$('ty').onclick=()=>{mode='y';renderStats()};
 $('pprev').onclick=()=>{ref=mode==='m'?new Date(ref.getFullYear(),ref.getMonth()-1,1):new Date(ref.getFullYear()-1,0,1);renderStats()};
 $('pnext').onclick=()=>{ref=mode==='m'?new Date(ref.getFullYear(),ref.getMonth()+1,1):new Date(ref.getFullYear()+1,0,1);renderStats()};
-$('calwrap').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const [y,m,d]=b.dataset.k.split('-').map(Number);sel=new Date(y,m-1,d);render();document.querySelector('.day').scrollIntoView({behavior:'smooth'})});
+$('calwrap').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const [y,m,d]=b.dataset.k.split('-').map(Number);sel=new Date(y,m-1,d);render();showTab('s');document.querySelector('.day').scrollIntoView()});
 
+function showTab(t){$('tab-s').hidden=t!=='s';$('tab-h').hidden=t!=='h';$('tb-s').toggleAttribute('aria-current',t==='s');$('tb-h').toggleAttribute('aria-current',t==='h');if($('tb-s').hasAttribute('aria-current'))$('tb-s').setAttribute('aria-current','page');if($('tb-h').hasAttribute('aria-current'))$('tb-h').setAttribute('aria-current','page');scrollTo(0,0)}
+$('tb-s').onclick=()=>showTab('s');$('tb-h').onclick=()=>showTab('h');
 $('bkshow').onclick=()=>{const o={cfg};for(const k in data)o[k]=ser(k);$('bk').value=JSON.stringify(o);$('bk').select();$('bkmsg').textContent='Sélectionné : copie-le.'};
 $('bkload').onclick=()=>{try{const o=JSON.parse($('bk').value);let n=0;if(o.cfg)Object.assign(cfg,o.cfg);for(const k in o)if(/^\d{4}-\d\d-\d\d$/.test(k)){data[k]=norm(o[k]);n++}localSave();builtFor=null;render();$('bkmsg').textContent=n+' jours restaurés.'}catch(e){$('bkmsg').textContent="Ce texte n'est pas une sauvegarde valide."}};
 localLoad();render();
